@@ -1,7 +1,7 @@
 ---
 id: saa-ec2-eni-017
 title: 网卡与网络身份（Elastic Network Interface）
-status: pending
+status: learning
 sources:
 - preRaw/AWS Certified Solutions Architect Slides v45.pdf#page=89
 dependencies: []
