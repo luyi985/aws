@@ -1,7 +1,7 @@
 ---
 id: saa-cost-budgets-222
 title: 预算阈值与费用通知（AWS Budgets）
-status: pending
+status: learning
 sources:
 - https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
 dependencies: []
