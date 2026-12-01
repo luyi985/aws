@@ -1,6 +1,6 @@
 # Terraform × Udemy SAA — 渐进式 AWS 部署计划
 
-更新：2026-11-12（Australia/Sydney）。当前活动计划为本文件上半部；2026-10-31 的计划原文保留在末尾，作为历史路径，不再作为当前 next_action。
+更新：2026-12-01（Australia/Sydney）。当前活动计划为本文件上半部；2026-10-31 的计划原文保留在末尾，作为历史路径，不再作为当前 next_action。
 
 ## Scope
 
@@ -9,13 +9,13 @@
 - Primary Mode：Mode 3，用户于本次交互明确选择；depth：guided-practice。
 - 用户目标：以指定 HashiCorp 小项目为起点，从 setup 开始，一个概念一个概念地动手，并随着 Udemy SAA 课程增加能力。
 - 本文件仍集中保存活动计划、轻量 manifest、Session State 和 Project Path；不创建第二份活动计划。
-- 实操代码已有 `infra/main.tf` 和 lockfile，是 S3 起步配置，保持不动；后续 EC2 实验建议独立目录 `ec2-web/` 和独立 state，实施时才创建。
+- 当前工作区已建立 `ec2-web/providers.tf` 与 `.terraform.lock.hcl`。旧记录提及的 `infra/main.tf` / S3 state 在本次本地目录中未发现，不据此推断云端是否有旧资源。
 - Candidate root：`preRaw/`；已准入笔记与 wiki 保留原约定位置。本次仅更新计划，不写 raw/wiki，不生成 KP 文件。
 - Knowledge Map：Terraform 专属 Map 仍未建立；不分配新的 KP ID。SAA 已有 `SAA/preRaw/KP/` 与课程映射，按需复用其身份。文件树及课程清单已核验，未声称通读全部 235 个 KP。
 - Active KP set：[]（准备/工具核验阶段）；下面概念名称是即时解释提示，不是新的 KP 身份或掌握声明。
 - Include：本机 setup、短期认证、HCL、资源生命周期、EC2 网页、网络入口、存储、负载均衡、数据库、DNS、对象存储，以及随课选做扩展。
 - Exclude：一开始重写购物助手、一次部署全部 AWS 服务、替用户完成学习关键操作、直接执行云 apply、把课程全覆盖等同于主项目包含所有服务。
-- 本次操作边界：只准备和保存计划；未访问用户电脑、未执行 Terraform、未创建 AWS 资源。
+- 本次操作边界：用户自行执行本机检查、SSO 登录和 Terraform init；助手读取本地配置并归档进度，未执行云端部署。
 
 ## Operational Goal
 
@@ -64,11 +64,11 @@
 
 | ID | 课程对应 / 当前概念 | Input → Action → Output / 在流程中的作用 | 验证 | 状态 |
 |---|---|---|---|---|
-| T00 | 第 4 章 CLI Setup；工具与环境 | 用户实际电脑 → 检查 OS/架构、Git、AWS CLI、Terraform，缺什么只补什么 → 已知本地工具清单 | 用户反馈版本/缺失命令；不在代理容器代测 | in_progress |
-| T01 | 第 3–4 章；部署身份与区域 | 工具可用 → 验证 profile、短期登录、目标账号和 region → 明确 Terraform 用谁访问 AWS | 本地 STS 身份及区域正确；只记录通过/未通过结论 | not_started |
-| T02 | 05.01 AWS Budget Setup；费用边界 | 身份已知 → 查看预算提醒、确认实验时长和清理责任 → 首次云 apply 前费用边界明确 | 用户确认实验预算；提醒不是自动费用上限 | not_started |
-| T03 | Terraform 补充；配置与 state 分离 | 已有 S3 配置 → 盘点其 state/资源归属，准备单独 EC2 目录和 Git 忽略 → 不覆盖旧练习 | diff 不改旧 S3 配置；state/凭证不会被 Git 跟踪 | not_started |
-| T04 | Terraform 补充；Provider | 空实验目录 → 选择 Terraform/AWS/random 版本与认证方式，解释 Provider 调 AWS API 的作用 → 可初始化配置 | init 成功；所选版本和 lockfile 一致 | not_started |
+| T00 | 第 4 章 CLI Setup；工具与环境 | 用户实际电脑 → 检查 OS/架构、Git、AWS CLI、Terraform，缺什么只补什么 → 已知本地工具清单 | 用户反馈版本/缺失命令；不在代理容器代测 | completed |
+| T01 | 第 3–4 章；部署身份与区域 | 工具可用 → 验证 profile、短期登录、目标账号和 region → 明确 Terraform 用谁访问 AWS | 本地 STS 身份及区域正确；只记录通过/未通过结论 | completed |
+| T02 | 05.01 AWS Budget Setup；费用边界 | 身份已知 → 查看预算提醒、确认实验时长和清理责任 → 首次云 apply 前费用边界明确 | 用户确认实验预算；提醒不是自动费用上限 | in_progress |
+| T03 | Terraform 补充；配置与 state 分离 | 已有 S3 配置 → 盘点其 state/资源归属，准备单独 EC2 目录和 Git 忽略 → 不覆盖旧练习 | diff 不改旧 S3 配置；state/凭证不会被 Git 跟踪 | in_progress |
+| T04 | Terraform 补充；Provider | 空实验目录 → 选择 Terraform/AWS/random 版本与认证方式，解释 Provider 调 AWS API 的作用 → 可初始化配置 | init 成功；所选版本和 lockfile 一致 | in_progress |
 | T05 | Terraform 补充；resource 与引用 | Provider 已就绪 → 先用 random_pet 演示声明/属性引用 → 读懂 resource_type.local_name | 本地随机资源的 plan/apply/output 一致；无 AWS 资源 | not_started |
 | T06 | 05.02–05.04；AMI 与实例 | 版本确定 → 选择当前区域可用镜像和兼容实例规格，只写 EC2 配置 → 可解释计划中的实例 | fmt/validate；确认镜像/架构；此步不云 apply | not_started |
 | T07 | 05.03；User Data | 实例配置 → 加入匹配镜像的最小网页启动脚本 → 首次启动能安装/启动服务 | 先审阅脚本；启动后的验证在 T10 | not_started |
@@ -134,7 +134,7 @@ T06–T10 是首个不可分割的网页能力，但每次只解释表中一个�
 
 ## Checkpoint and Rollback
 
-- known_good_checkpoint：已有 S3 配置文件可读取；没有其运行成功证据，也没有本次 EC2 实操证据。
+- known_good_checkpoint：用户运行 Terraform init 成功；本地 providers.tf 与 lockfile 已读回核验，AWS Provider 为 6.74.0；尚无 fmt/validate 或资源部署证据。
 - 每个已验证能力记录：配置 commit、对应目录/state、脱敏验证结果、已知限制、清理结果、下一项。
 - 失败定位：身份/区域 → Provider/语法 → AWS API/权限 → 网络 → cloud-init/服务 → HTTP → state。
 - 学员看不懂当前概念时，暂停在当前 checkpoint；定位对应已有 KP，单独解释后回到准确操作点；不扩展整章理论。
@@ -142,17 +142,112 @@ T06–T10 是首个不可分割的网页能力，但每次只解释表中一个�
 ## Current Position / Session State
 
 - session_id：SESSION-AWS-TERRAFORM-001；primary_mode：mode_3；depth：guided-practice。
-- status：active；current_position：T00，本机 setup 盘点。
-- goal：按 SAA 课程逐项构建并验证小型 AWS 网页部署。
-- starting_state：已存在 S3 main.tf/lockfile；未验证本机工具或已部署资源；学习进度不按旧计划的过时“尚未创建代码”推断。
+- status：paused（用户要求归档，明天继续）；current_position：T04，init 成功，等待 fmt/validate。
+- goal：按 SAA 课程逐项构建并验证小型 AWS 网页部署；用户自报 SAA 视频已学到 Section 11，不推断该章已全部完成或掌握。
 - expected_output：working_result + explanation；active_kp_set：[]。
-- mode_stack：[mode_3]；return_point：T00。
-- knowledge_map_id/location：Terraform 未建立；复用 SAA/preRaw/KP 已有身份时按文件实际读取，不另造 Map。
+- mode_stack：[mode_3]；return_point：ec2-web 内运行 fmt/validate。
+- knowledge_map_id/location：Terraform 未建立；本次未创建 KP 或 raw/wiki 笔记。
 - session_state_location / project_path_location：本文件。
-- latest_validation_evidence：源码/教程与课程索引读取；用户明确确认 Mode 3。无本机或云端验证。
-- next_action：用户在实际操作终端运行 uname -s、uname -m、git --version、aws --version、terraform version，反馈工具存在与版本；若命令不存在记录即可。
-- next_transition：T00 通过后进入 T01；不能在代理运行环境的输出上判定用户电脑准备完毕。
-- completion_condition：见 Operational Goal；全部实操除 T00 启动外均 not_started。
+- latest_validation_evidence：用户本机命令输出 + 助手本地文件读回；详见下方 2026-12-01 归档。
+- next_action：进入 ec2-web；如 SSO 过期则登录并读回身份；用户运行 terraform fmt 与 terraform validate 并反馈结果。
+- next_transition：确认配置检查通过、解释结果后进入 T05，本地 random_pet 的 resource / 引用 / plan / apply；random Provider 尚未添加或安装。
+- completion_condition：T00/T01 已通过；T02 预算提醒已设置但金额/保留时长未确认；T03 目录与 Git 忽略已核验但旧资源归属待核查；T04 AWS init 已成功但检查与 random Provider 待完成；T05 及后续未开始。
+
+## Session Archive — 2026-12-01（Australia/Sydney）
+
+### 本机环境与认证
+
+- macOS：Darwin；CPU：x86_64（Intel）；Terraform 平台：darwin_amd64。
+- Git：2.50.1 (Apple Git-155)。
+- AWS CLI：2.31.35，Python 3.13.9，Darwin 24.6.0，exe/x86_64。
+- Terraform CLI：1.17.1；终端曾提示 1.17.2 可更新，未执行升级。该提示仅为当时输出，不视作未来最新版本结论。
+- profile 列表中有 default、yi-dev 和另一个账号角色命名的 profile；本实验选用 yi-dev。
+- yi-dev 区域：ap-southeast-2（Sydney）。
+- 首次 STS 返回 Token has expired and refresh failed；用户完成 SSO 重新登录后，STS 成功，身份为 AWSReservedSSO_AdministratorAccess 角色的 assumed-role 会话。
+- STS 所示账号/角色由用户核验成功；归档不重复保存完整账号 ID、UserId、ARN 或个人会话名，不保存 token/密钥。此结果证明当时 CLI 身份可用，不等于 Terraform 已完成 AWS API 验证。
+
+### 已执行命令（用户终端）
+
+```bash
+uname -s
+uname -m
+git --version
+aws --version
+terraform version
+aws configure list-profiles
+aws configure get region --profile yi-dev
+aws sts get-caller-identity --profile yi-dev
+# 首次 STS 因 SSO token 过期失败，执行登录后重试成功：
+aws sso login --profile yi-dev
+aws sts get-caller-identity --profile yi-dev
+# 从 practice/terraform 创建并进入目录：
+mkdir ec2-web
+cd ec2-web
+pwd
+# 用户创建 providers.tf 后：
+terraform init
+```
+
+### 配置与初始化证据
+
+- 实验目录：practice/terraform/ec2-web；相对于本计划的路径为 [../../ec2-web](../../ec2-web)。
+- [providers.tf](../../ec2-web/providers.tf) 已读回，内容如下：
+
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+  }
+}
+
+provider "aws" {
+  profile = "yi-dev"
+  region  = "ap-southeast-2"
+}
+```
+
+- init 输出：Terraform has been successfully initialized；安装 hashicorp/aws 6.74.0，signed by HashiCorp。
+- [.terraform.lock.hcl](../../ec2-web/.terraform.lock.hcl) 已读回，version = 6.74.0，constraints = ~> 6.0。
+- 当前 ec2-web 只有 providers.tf、lockfile 和 .terraform/；未发现本地 terraform.tfstate。
+- 用户尚未反馈 terraform fmt / terraform validate 的执行结果；没有 plan/apply/destroy 证据，本轮没有已创建的实验 AWS 资源。
+- 用户已设置 budget alert；预算金额和资源保留时长尚未确认，首次云 apply 前再确认。
+
+### Git 与跨电脑讨论
+
+- 用户说明仓库为 private；本次没有执行 git add、commit 或 push，归档仅保存在本地工作区。
+- 配置 .tf 与 .terraform.lock.hcl 应纳入 Git；.terraform/ 是本机插件/初始化目录，不用于跨电脑共享 state。
+- 根 .gitignore 已读回，包含 .terraform/、*.tfstate、*.tfstate.*、*.tfplan、tfplan、crash.log、*.tfvars、*.tfvars.json；本次未修改该文件。
+- State 记录配置资源地址与真实资源的对应关系；只带配置到另一电脑通常不足以接管原资源。
+- 讨论方案：Git 保存配置，私有 S3 backend 保存共享 state，配合版本控制和 state 锁；尚未创建 backend 或迁移 state。
+- 另一电脑仍需安装 Terraform、配置可用的 yi-dev profile 并登录 SSO；profile/SSO 登录不会随 Git 自动同步。
+- 建议在 EC2 云部署前配置远程 state；先用本地 random_pet 小练习理解 state。此为后续安排，未执行。
+
+### 明天恢复命令与准确停点
+
+```bash
+cd /Users/yilu/projects/aws_learning/practice/terraform/ec2-web
+# SSO 会话过期时重新登录：
+aws sso login --profile yi-dev
+aws sts get-caller-identity --profile yi-dev
+terraform fmt
+terraform validate
+```
+
+- 在当前电脑已 init，无需常规重复初始化；若换电脑拉取配置，则先准备同名 profile 并运行 terraform init。
+- 明天先解释 fmt/validate 结果；通过后再进入 T05，不直接创建 EC2，不再次从 T00 开始。
+- 已解释但未据此认定掌握的概念：Provider 与 CLI 的职责、Provider 版本范围与 lockfile、SSO 临时身份、根模块、state 与 Git/远程 backend 的区别。
+
+### 本次查阅的官方资料
+
+- https://developer.hashicorp.com/terraform/language/block/provider
+- https://github.com/hashicorp/terraform-provider-aws/blob/main/website/docs/index.html.markdown （通过 raw 官方源文件读取；main 可变）
+- https://developer.hashicorp.com/terraform/cli/commands/init
+- https://developer.hashicorp.com/terraform/language/state/remote
+- https://developer.hashicorp.com/terraform/language/files/dependency-lock
+- https://developer.hashicorp.com/terraform/language/backend/s3
 
 ## Evidence
 
@@ -166,15 +261,15 @@ T06–T10 是首个不可分割的网页能力，但每次只解释表中一个�
 ## Blockers / KP Interruptions / Open Questions
 
 - 尚无已观察的操作故障或 KP 中断；当前无 blocker。
-- 待 T00/T01 解决：实际电脑 OS/架构、工具版本、认证 profile、账号/区域。
+- T00/T01 已核验；SSO 会话可能过期，恢复命令见本次归档。
 - 首次云 apply 前解决：预算/实验保留时长、默认网络是否存在、旧 S3 资源/state 归属。
 - 域名等只在相关阶段解决，不阻塞 setup。
 
 ## Completion
 
 - 计划：已制定，保存后读回验证。
-- 学习：T00 等待用户本机结果；0 个本次已验证实操 checkpoint。
-- 下一次说“继续 Terraform SAA”，读取本文件上半部，从 T00 或后续实际保存位置继续。
+- 学习：T00/T01 已通过；T02/T03/T04 部分完成，详细证据和未完成项见 Session State。
+- 下一次说“继续 Terraform SAA”，读取本文件上半部，从 ec2-web 的 fmt/validate 继续。
 - 下方原计划属于历史记录；旧 next_action、旧 not_started 与旧来源访问时间不覆盖当前状态。
 
 ---
