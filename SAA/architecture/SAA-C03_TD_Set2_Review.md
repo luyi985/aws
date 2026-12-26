@@ -14,6 +14,17 @@
 | 数据库与存储 | [MySQL 全量迁移后持续同步](#case6) · [实例、卷和快照的故障范围](#case10) · [DynamoDB 私网访问与跨账户备份](#case12) |
 | 多账户身份管理 | [员工登录多个 AWS 账户的完整路径](#case16) |
 
+### 按服务协作流程复习
+
+| 从一个问题出发 | 连起来看的知识点 |
+|---|---|
+| [一次交易请求，谁选区域、谁分流、谁换机？](#flow1) | Route 53 → ALB → ASG，三种健康判断 |
+| [私有文件从登录、上传到全球下载](#flow2) | Cognito、预签名、CloudFront 和 OAC |
+| [上传成功后，图片为什么还没处理？](#flow3) | S3 通知、SQS 重试、ECS 服务扩缩容 |
+| [同一台私有 EC2，四种目的地怎么走？](#flow4) | SSM、NAT、端点、VPN 和三种 VIF |
+| [从本地 MySQL 迁移到 Aurora，数据怎样保住？](#flow5) | DMS、RDS Proxy、Aurora、副本与备份 |
+| [同一个人用公司身份和应用身份，为什么权限不同？](#flow6) | 员工 SSO、STS、IAM、端点和桶策略 |
+
 **先问三个问题**　谁发起请求？哪一个组件做决定？如果这一步失败，下一次请求会怎样？例如 ASG 改变期望容量，ALB 选择健康目标，SQS 保存尚未成功处理的工作。三者分别解决容量、分流和重试问题。
 
 ## 一、计算与弹性
@@ -80,7 +91,7 @@ ASG 默认使用 EC2 健康检查。若操作系统正常但应用一直返回 5
 
 </details>
 
-[回到目录](#toc) · [AWS · Cooldown](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-cooldowns.html) · [AWS · Step 与 Simple](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html) · [AWS · Target tracking](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html) · [AWS · Scheduled](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html)
+[跨题串讲 · 一次交易请求，谁选区域、谁分流、谁换机？](#flow1) · [回到目录](#toc) · [AWS · Cooldown](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-cooldowns.html) · [AWS · Step 与 Simple](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html) · [AWS · Target tracking](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html) · [AWS · Scheduled](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html)
 
 <a id="case9"></a>
 
@@ -115,7 +126,7 @@ flowchart TD
 
 </details>
 
-[回到目录](#toc) · [AWS · 目标组协议](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html)
+[跨题串讲 · 一次交易请求，谁选区域、谁分流、谁换机？](#flow1) · [回到目录](#toc) · [AWS · 目标组协议](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html)
 
 <a id="case7"></a>
 
@@ -165,7 +176,7 @@ sequenceDiagram
 
 </details>
 
-[回到目录](#toc) · [AWS · ECS 任务角色](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html)
+[跨题串讲 · 上传成功后，图片为什么还没处理？](#flow3) · [回到目录](#toc) · [AWS · ECS 任务角色](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html)
 
 <a id="case3"></a>
 
@@ -209,7 +220,7 @@ flowchart TD
 
 </details>
 
-[回到目录](#toc) · [AWS · SWF](https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-welcome.html)
+[跨题串讲 · 上传成功后，图片为什么还没处理？](#flow3) · [回到目录](#toc) · [AWS · SWF](https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-welcome.html)
 
 ## 二、网站与全球分发
 
@@ -247,7 +258,7 @@ flowchart TD
 
 </details>
 
-[回到目录](#toc) · [AWS · OAC](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html)
+[跨题串讲 · 私有文件从登录、上传到全球下载](#flow2) · [回到目录](#toc) · [AWS · OAC](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html)
 
 <a id="case8"></a>
 
@@ -286,7 +297,7 @@ sequenceDiagram
 
 </details>
 
-[回到目录](#toc) · [AWS · 路由到 S3](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/RoutingToS3Bucket.html)
+[跨题串讲 · 私有文件从登录、上传到全球下载](#flow2) · [回到目录](#toc) · [AWS · 路由到 S3](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/RoutingToS3Bucket.html)
 
 <a id="case2"></a>
 
@@ -325,7 +336,7 @@ sequenceDiagram
 
 </details>
 
-[回到目录](#toc) · [AWS · 传输加速](https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html) · [AWS · 签名 URL](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html)
+[跨题串讲 · 私有文件从登录、上传到全球下载](#flow2) · [回到目录](#toc) · [AWS · 传输加速](https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html) · [AWS · 签名 URL](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html)
 
 <a id="case5"></a>
 
@@ -372,7 +383,7 @@ Geoproximity 给东京正 bias。明确 90/10 用 Weighted，只求网络延迟�
 
 </details>
 
-[回到目录](#toc) · [AWS · 路由策略](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html) · [AWS · Simple](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-simple.html)
+[跨题串讲 · 一次交易请求，谁选区域、谁分流、谁换机？](#flow1) · [回到目录](#toc) · [AWS · 路由策略](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html) · [AWS · Simple](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-simple.html)
 
 ## 三、网络与访问控制
 
@@ -411,7 +422,7 @@ flowchart TD
 
 </details>
 
-[回到目录](#toc) · [AWS · Systems Manager 端点](https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html)
+[跨题串讲 · 同一台私有 EC2，四种目的地怎么走？](#flow4) · [回到目录](#toc) · [AWS · Systems Manager 端点](https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html)
 
 <a id="case14"></a>
 
@@ -445,7 +456,7 @@ flowchart TD
 
 </details>
 
-[回到目录](#toc) · [AWS · 客户网关](https://docs.aws.amazon.com/vpn/latest/s2svpn/your-cgw.html)
+[跨题串讲 · 同一台私有 EC2，四种目的地怎么走？](#flow4) · [回到目录](#toc) · [AWS · 客户网关](https://docs.aws.amazon.com/vpn/latest/s2svpn/your-cgw.html)
 
 <a id="case15"></a>
 
@@ -486,7 +497,7 @@ flowchart TD
 
 </details>
 
-[回到目录](#toc) · [AWS · Peering 限制](https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html) · [AWS · DX Gateway](https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways-intro.html)
+[跨题串讲 · 同一台私有 EC2，四种目的地怎么走？](#flow4) · [回到目录](#toc) · [AWS · Peering 限制](https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html) · [AWS · DX Gateway](https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways-intro.html)
 
 <a id="case13"></a>
 
@@ -528,7 +539,7 @@ flowchart TD
 
 </details>
 
-[回到目录](#toc) · [AWS · S3 端点策略](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html)
+[跨题串讲 · 上传成功后，图片为什么还没处理？](#flow3) · [回到目录](#toc) · [AWS · S3 端点策略](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html)
 
 ## 四、数据库与存储
 
@@ -574,7 +585,7 @@ flowchart TD
 
 </details>
 
-[回到目录](#toc) · [AWS · DMS 与 S3](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.S3.html)
+[跨题串讲 · 从本地 MySQL 迁移到 Aurora，数据怎样保住？](#flow5) · [回到目录](#toc) · [AWS · DMS 与 S3](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.S3.html)
 
 <a id="case10"></a>
 
@@ -638,7 +649,7 @@ flowchart TD
 
 </details>
 
-[回到目录](#toc) · [AWS · Elastic Volumes](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html) · [AWS · 连续备份复制](https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery-copying.html)
+[跨题串讲 · 从本地 MySQL 迁移到 Aurora，数据怎样保住？](#flow5) · [回到目录](#toc) · [AWS · Elastic Volumes](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html) · [AWS · 连续备份复制](https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery-copying.html)
 
 <a id="case12"></a>
 
@@ -674,7 +685,7 @@ flowchart TD
 
 </details>
 
-[回到目录](#toc) · [AWS · Gateway Endpoint](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-ddb.html) · [AWS · 备份能力](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html)
+[跨题串讲 · 从本地 MySQL 迁移到 Aurora，数据怎样保住？](#flow5) · [回到目录](#toc) · [AWS · Gateway Endpoint](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-ddb.html) · [AWS · 备份能力](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html)
 
 ## 五、多账户身份管理
 
@@ -723,7 +734,303 @@ flowchart TD
 
 </details>
 
-[回到目录](#toc) · [AWS · Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)
+[跨题串讲 · 同一个人用公司身份和应用身份，为什么权限不同？](#flow6) · [回到目录](#toc) · [AWS · Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)
+
+## 六、跨题串讲与扩展知识
+
+以下是根据原题和讨论构造的变式，图中新增的组件用于解释条件变化。复习时先沿实线找数据流，再看监控、身份与故障处理。
+
+<a id="flow1"></a>
+
+### 1 · 一次交易请求，谁选区域、谁分流、谁换机？
+
+关联题目　[Route 53 根据什么选区域](#case5) · [读懂 gRPC 请求需要哪一层](#case9) · [ASG 扩缩容与健康检查](#case11)
+
+**英文线索**　country of origin → Geolocation · host/path → ALB · unhealthy target → ELB health checks · maintain target → Target Tracking
+
+```mermaid
+flowchart TD
+    U["日本客户端"] -->|查询域名| D["Route 53 地理位置记录"]
+    D -.返回东京 ALB 地址.-> U
+    U -->|HTTPS 请求| L["东京 ALB"]
+    L -->|订单路径| A["订单目标组"]
+    L -->|报表路径| B["报表目标组"]
+    A --> X["订单 EC2 跨两个 AZ"]
+    A -.目标健康信号.-> H["启用 ELB 检查的 ASG"]
+    X -->|平均 CPU| M["CloudWatch"]
+    M -->|目标跟踪调整期望容量| H
+    H -->|启动或替换| X
+```
+
+**把三道题合成一个故障。** 日本用户必须由东京服务。开盘后交易量翻倍，一台订单服务器又开始返回 500。此时会同时发生三件事。
+
+1. **选入口。** DNS 缓存到期后，解析器才需要重新查询。Geolocation 仍按国家选择东京。已有连接不会因为 DNS 记录改变而自动迁走。若规定数据只能在日本处理，备用目标也要符合这个约束。
+2. **选健康目标。** ALB 定期请求健康检查路径。假设该路径也持续返回 500，达到失败阈值后，只要还有健康目标，ALB 就停止向坏目标分配新请求。若检查路径始终返回 200，业务接口报错未必触发摘除。
+3. **补容量。** ASG 开启 ELB 健康检查后，可根据目标不健康状态替换实例。假设期望值为 4，坏了 1 台，替换只需恢复到 4 台。若其余实例也持续过载，目标跟踪可以把期望值调到 6。新实例通过目标组健康检查后才接收正常流量。
+
+| 看到的现象 | 先查哪一层 | 为什么 |
+|---|---|---|
+| 用户始终拿到错误区域的入口 | Route 53 记录、默认记录、解析器来源和 TTL | 请求可能根本没到目标区域 |
+| 只有一个路径失败 | ALB 规则优先级及对应目标组 | 一个域名能分到多个后端 |
+| 目标已被摘除，实例还活着 | ASG 是否接收 ELB 健康信号、宽限期是否结束 | EC2 状态检查正常不保证应用正常 |
+| 实例数增加却仍然慢 | 目标是否注册成功、启动时间、数据库连接数 | 增加 Web 层可能让数据库压力更高，见[数据库路径](#flow5) |
+
+**之前追问的两个 Simple。** Route 53 Simple 一条普通记录中的多个地址不能分别做健康筛选。需要逐地址健康判断时比较 Multivalue Answer，需要主备时比较 Failover。Alias 指向支持的 AWS 资源时，还要区分 Evaluate Target Health。ASG Simple Scaling 只描述如何调整容量，组的实例健康检查仍独立运行。
+
+<details>
+<summary>推演题 · 4 台变成 3 台健康、1 台异常，CPU 仍低，应该等 300 秒才补机器吗？</summary>
+
+不需要等 Simple Scaling 的冷却期。先确认 ASG 能看到该故障。若只有应用失败且 ASG 仅用 EC2 检查，它可能根本不会换机。若 ASG 已判定实例不健康，替换可在冷却期内进行。
+
+</details>
+
+[回到目录](#toc) · [AWS · DNS 健康判断](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-simple-configs.html) · [AWS · ASG 健康检查](https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-checks-overview.html)
+
+<a id="flow2"></a>
+
+### 2 · 私有文件从登录、上传到全球下载
+
+关联题目　[静态网站的两段 HTTPS](#case1) · [同一软件包的第二次下载](#case2) · [Route 53 直连 S3 为什么要求同名](#case8)
+
+**英文线索**　JWT · temporary AWS credentials · presigned PUT · signed cookies · Origin Access Control
+
+```mermaid
+sequenceDiagram
+    participant U as 应用用户
+    participant P as Cognito User Pool
+    participant A as 后端 API
+    participant S as 私有 S3
+    participant C as CloudFront
+    U->>P: 登录
+    P-->>U: JWT
+    U->>A: 携带令牌申请上传
+    A-->>U: 授权后签发指定对象的 PUT URL
+    U->>S: 直接上传文件
+    U->>A: 请求下载已发布文件
+    A-->>U: 返回 CloudFront 签名链接
+    U->>C: HTTPS 下载
+    C->>C: 校验签名和有效期
+    opt 缓存未命中
+        C->>S: OAC 签名回源
+        S-->>C: 对象
+    end
+    C-->>U: 返回文件
+```
+
+**同一个桶可以有不同入口。** 假设应用内获授权的发布者上传软件包，客户登录后下载。图中上传与下载可使用不同前缀和不同权限。下载可走 CDN，上传可以直达 S3。若桶策略明确拒绝所有非 CloudFront 请求，预签名上传也会失败，应区分输入与发布资源。
+
+| 交接点 | 得到什么 | 下一步拿它做什么 |
+|---|---|---|
+| 用户登录 User Pool | JWT，例如 access token | API 验证令牌以及调用者是否能操作该对象 |
+| API 用自身角色生成 S3 Presigned URL | 限时、带签名的具体 S3 请求 | 浏览器按指定方法和对象键 PUT 或 GET，文件无需穿过 API |
+| 另一条路：Identity Pool 信任 User Pool | 临时访问密钥、会话令牌等 | 客户端 SDK 使用临时凭证签名，在角色允许的范围内执行多次操作 |
+| 应用签发 CloudFront Signed URL 或 Signed Cookies | 对 CDN 内容的访问许可 | 单文件常选 URL，一批受限文件或视频分片常选 Cookies |
+| CloudFront 使用 OAC | 由 CloudFront 签名的源站请求 | S3 根据桶策略识别授权分配，缓存命中时无需回源 |
+
+**两个容易记反的结论。** 开发者可以生成多条 S3 预签名 URL，同一条通常也能在有效期内重复使用。若要求用户在自己前缀下列举、上传和删除多个对象，Identity Pool 加范围受限的角色更自然。另一个区别是两段 HTTPS 必须分别判断，浏览器地址栏的小锁只说明浏览器这一段。
+
+**回到原题。** 公开公司网站可以省去用户登录和下载签名，仍然保留私有源站与 OAC。Outposts 批量更新可以由企业系统分发签名链接，无需为了使用 CloudFront 额外引入 Cognito。
+
+<details>
+<summary>推演题 · 没有 OAC，只启用了 Signed URL，桶又允许公开读取。用户能绕过 CDN 吗？</summary>
+
+能。直接访问公开对象不经过 CloudFront 验签。将发布桶设为私有，使用 S3 REST 源站、OAC 和限定分配的桶策略，并审查其他授权路径。
+
+</details>
+
+[回到目录](#toc) · [AWS · 预签名 URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) · [AWS · 用户池与身份池的衔接](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-integrating-user-pools-with-identity-pools.html) · [AWS · 签名 URL 与 Cookies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html)
+
+<a id="flow3"></a>
+
+### 3 · 上传成功后，图片为什么还没处理？
+
+关联题目　[本地和云端怎样异步协作](#case3) · [ECS 图片任务的读写顺序与角色](#case7) · [同一条 S3 请求上的三种策略](#case13)
+
+**英文线索**　object created · fan-out · visibility timeout · dead-letter queue · backlog per task
+
+```mermaid
+flowchart TD
+    A["ECS 上传任务"] -->|PutObject| I["输入桶 incoming 前缀"]
+    I -->|ObjectCreated| Q["SQS Standard"]
+    Q -->|Worker 主动轮询| W["ECS 转换任务"]
+    W -->|GetObject 读取原图| I
+    W -->|PutObject| O["输出桶"]
+    W -.完成后删除消息.-> Q
+    Q -->|多次失败| D["DLQ"]
+    Q -.可见消息数.-> M["CloudWatch 积压指标"]
+    M --> S["ECS Service Auto Scaling"]
+    S -->|调整任务数| W
+```
+
+**改变原题的一步。** 原题让上传任务依次写桶、发消息。如果第一步成功、第二步前进程崩溃，桶里有图片但队列没有任务。图中改由 S3 在对象创建后发通知，去掉应用的第二次写入。通知仍可能重复或乱序，重要链路可定期核对输入与输出。
+
+1. **交接数据。** 消息是指向对象的索引，真正的图片始终在 S3。应用主动发消息时要给上传任务 SendMessage 权限。改成 S3 通知后，队列资源策略要允许指定源桶的 S3 服务发送，并限制来源账户。
+2. **保证重试。** Worker 领取消息后，用任务角色下载原图，写入结果，最后删除消息。处理要 90 秒、可见性超时只有 30 秒时，另一台 Worker 可能重复领取。应合理设置或续期，并用对象键、版本及处理参数实现幂等。
+3. **隔离坏任务。** 图片损坏反复失败时，按最大接收次数转至 DLQ，告警后修复再重投。若同桶读写，限定输入前缀，避免生成缩略图又触发自身。
+4. **扩对那一层。** API 很快但排队很久，先看最老消息年龄及每个运行任务的积压。增加 ECS 服务期望任务数。EC2 模式若任务一直 Pending，再看容量提供程序和底层 ASG。Fargate 由 AWS 管理计算主机。
+
+| 条件变化 | 选择 | 关键差别 |
+|---|---|---|
+| 一组转换进程分工 | S3 → SQS Standard → Workers | 同队列消费者竞争任务 |
+| 转换和审计各收一份且独立重试 | S3 → SNS Standard → 两条 SQS | 每个下游有自己的积压和失败处理 |
+| 按事件字段筛选或需要投递到 FIFO 队列 | S3 → EventBridge → 目标 | S3 原生通知不直投 SQS FIFO。FIFO 不能修复上游已发生的乱序 |
+| 完成核对后才能归档，含超时、分支和补偿 | Step Functions，或题中已有自定义 Decider 的 SWF | 编排器记录流程走到哪一步，队列只保留待处理工作 |
+
+<details>
+<summary>推演题 · 最老消息年龄一直上涨，EC2 的 CPU 只有 15%，直接按 CPU 扩容可靠吗？</summary>
+
+不可靠。先区分消费者数量不足、权限错误和下游限流。计算任务被 I/O 阻塞时 CPU 可能很低。只有下游还有容量且增加消费者能提高完成速率时，再按每任务积压扩容。
+
+</details>
+
+[回到目录](#toc) · [AWS · S3 事件目标](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html) · [AWS · EventBridge 接入](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-event-notifications-eventbridge.html)
+
+<a id="flow4"></a>
+
+### 4 · 同一台私有 EC2，四种目的地怎么走？
+
+关联题目　[公网堡垒机与 SSM 的连接方向](#case4) · [公网 VPN 怎样连进私网](#case14) · [专线故障时备用流量走哪里](#case15)
+
+**英文线索**　no public IP · outbound only · hybrid connectivity · PrivateLink · private VIF · transit VIF
+
+```mermaid
+flowchart TD
+    E["私有 EC2"] -->|公司网段| V["VGW 或 TGW"]
+    V -->|专线或 VPN| O["公司机房"]
+    E -->|同区域服务前缀| G["Gateway Endpoint"]
+    G --> B["S3 或 DynamoDB"]
+    E -->|DNS 返回私有 IP| I["Interface Endpoint 的 ENI"]
+    I --> S["SSM 服务"]
+    E -->|其余公网 IPv4 目的地| N["公有 NAT Gateway"]
+    N --> X["IGW 与互联网"]
+```
+
+**先确定目的地址，再匹配路由，最后核对是否放行。** 图中四条路径可按需保留。假设 VPC 为 10.0.0.0/16，机房为 192.168.0.0/16，EC2 没有公网 IP。
+
+| 应用要访问的目标 | 子网路由表示例 | 还要检查 |
+|---|---|---|
+| 机房数据库 192.168.2.10 | 192.168.0.0/16 → VGW 或 TGW | 公司回程路由、数据库端口、防火墙 |
+| 同区域 S3 公共服务地址 | 服务前缀列表 → Gateway Endpoint | 比默认路由更具体。再检查端点、角色和桶策略 |
+| 解析到 10.0.2.15 的 SSM 端点 | 10.0.0.0/16 → local | Private DNS、端点 ENI 安全组入站 443、Agent 出站和实例身份 |
+| 下载公网补丁 | 0.0.0.0/0 → 公有 NAT Gateway | NAT 所在公有子网还需要到 IGW 的路由 |
+
+删掉最后一行，其他三条路径仍可工作。**没开 80/443 入站**无法解释实例为何不能主动发 HTTPS 请求。安全组有状态，允许出站请求后对应响应可以返回。NACL 无状态，要同时检查请求和回程临时端口。给实例绑定 EIP 也不会改变子网类型，判断公有子网要看是否有直接通往 IGW 的路由。
+
+#### 再把起点移到机房
+
+- **访问 EC2 私网地址。** 公网 VPN 的外层用客户公网地址与 AWS VPN 端点建立 IPsec，内部业务地址仍是私有地址。使用 Direct Connect 时，Private VIF 可接 VGW 或经 DX Gateway 接 VGW。多个 VPC 经 TGW 集中接入 DX 时，用 Transit VIF 接 DX Gateway，再关联 TGW。
+- **访问 S3。** VPC 的 Gateway Endpoint 不能借给机房或对等 VPC 中的实例。可在具备路由的 VPC 部署 S3 Interface Endpoint，配合 DNS 让机房解析到其私有地址。若题目允许公共服务地址、要求经专线访问 AWS 公共服务，则考虑 Public VIF。使用公网地址与是否走公共互联网是两个判断。
+- **管理员远程操作。** RDP 经堡垒机需要两段入站授权。SSM 原生会话由 Agent 主动连接服务，管理员向 AWS 发起会话。Interface Endpoint 是 AWS PrivateLink 在 VPC 里的私有接入点，能解决连接路径，不能替代 IAM 授权。
+
+<details>
+<summary>推演题 · 删掉 NAT 之后 SSM 仍通，S3 也通，但系统无法从公共软件仓库升级。矛盾吗？</summary>
+
+没有矛盾。SSM 和 S3 各有服务端点，公共仓库不匹配这些路径。可恢复受控互联网出口或使用内部软件源。
+
+</details>
+
+[回到目录](#toc) · [AWS · Gateway Endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html) · [AWS · SSM 私网连接](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started-privatelink.html) · [AWS · 三种 VIF](https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithVirtualInterfaces.html)
+
+<a id="flow5"></a>
+
+### 5 · 从本地 MySQL 迁移到 Aurora，数据怎样保住？
+
+关联题目　[MySQL 全量迁移后持续同步](#case6) · [实例、卷和快照的故障范围](#case10) · [DynamoDB 私网访问与跨账户备份](#case12)
+
+**英文线索**　ongoing changes · connection pooling · read scaling · automatic failover · RPO · RTO · PITR
+
+```mermaid
+flowchart TD
+    M["机房 MySQL"] -->|DMS 任务一| C["S3 全量和 CDC 文件"]
+    M -->|另建迁移任务并验证| W["Aurora Writer"]
+    A["切换后的应用"] -->|短连接| P["RDS Proxy"]
+    P -->|默认读写端点| W
+    Q["报表服务"] -->|Reader Endpoint| R["Aurora Reader"]
+    W --> S["跨 AZ 共享集群存储"]
+    R --> S
+    S -.历史保护.-> B["连续备份与快照"]
+    B -->|恢复到新集群| N["校验后回补或切换"]
+```
+
+**原题只要求落地 S3。** 图中第二条迁移任务是假设后来真的要切换到 Aurora 的扩展方案。S3 里的 CSV 不会因为创建了 Aurora 就自动变成在线数据库。
+
+1. **迁移期间。** 保持源库写入，DMS 加载历史行并跟踪 binlog。若另做数据库迁移，先准备目标结构，再核对数据、复制延迟和应用兼容性。切换时控制写入、追平最后变更、验证目标，再改应用连接。持续复制会传播误删，无法代替历史备份。
+2. **运行期间。** 应用短连接很多时，RDS Proxy 尽可能复用数据库连接，减少连接风暴。它不会自动把每条 SELECT 发给 Reader。报表可显式连 Reader Endpoint；读刚提交的交易时可连 Writer，避免副本延迟。Reader Endpoint 在建立连接时分发，新建长连接池可能分布不均。
+3. **发生故障。** 比较下面四种部署，先问“副本平时能不能读”，再问“故障后谁接写入”。即使自动切换，客户端仍应能重连和安全重试。
+
+| 部署 | 数据如何跟随 | 平时承担读取 | 写端故障 |
+|---|---|---|---|
+| RDS Multi-AZ DB instance | 主库同步复制到另一 AZ 的备用实例 | 单备用实例不可读 | 自动切换，应用通过原数据库端点重连 |
+| 常规 RDS Read Replica | 通常用引擎级异步复制 | 应用显式使用副本端点 | 通常需主动提升并调整连接，留意复制延迟 |
+| RDS Multi-AZ DB cluster | 一个 Writer、两个可读实例，跨三个 AZ 半同步复制 | 两个 Reader 可读 | 自动提升合适的 Reader |
+| Aurora 区域集群 | 计算实例共享跨 AZ 的集群卷 | 可添加最多 15 个 Aurora Reader | 有可用 Reader 时可提升，预置异 AZ Reader 有助于缩短中断 |
+
+**之前问到的快照与复制。** 以常规 RDS MySQL 读副本为例，可先用快照建立基线，再持续应用源库日志。只复制一份快照只能得到当时状态。Aurora 区域内的 Reader 共享底层集群卷。跨区域读和灾备再考虑支持该场景的 RDS 跨区域读副本或 Aurora Global Database。
+
+#### 同一笔订单，三种事故
+
+| 事故 | 需要的能力 | 为什么其他机制不够 |
+|---|---|---|
+| 机器坏了，数据正确 | 高可用和自动故障切换 | 从快照重建通常更慢 |
+| 14:03:22 错删订单，副本同步了删除 | 在可恢复窗口内 PITR 到误删前，在新资源校验并回补 | 恢复整个生产库会覆盖误删后的正常订单 |
+| 生产账户失陷，需保留多年独立副本 | AWS Backup 计划、跨账户复制、隔离保管库，必要时 Vault Lock | 在线副本缺少保留历史，原账户内备份也可能受影响 |
+
+**用数字区分时间。** 假设故障发生在 14:00，最后可用数据到 13:55，14:40 恢复业务。实际数据缺口为 5 分钟，中断为 40 分钟。若目标 RPO ≤ 10 分钟、RTO ≤ 30 分钟，则只满足前者。PITR 能选择某一秒，既不保证最新一秒已可恢复，也不保证一秒内完成恢复。
+
+AWS Backup 的支持范围按服务区分。支持的 RDS 和 Aurora 可配置连续备份，复制到其他账户或区域的恢复点会转为周期性快照。DynamoDB 要任意时间点回退用原生 PITR，跨账户长期留存用 AWS Backup，跨区域在线多活考虑 Global Tables。
+
+<details>
+<summary>推演题 · 开发人员把一万行数据更新错了。同步备用库、异步副本和昨晚快照都在，先查什么？</summary>
+
+先确认错误提交时间、可恢复时间窗口和日志链，避免盲目切换到已同步错误的副本。有 PITR 时恢复到错误前再差异回补。只有昨晚快照时，应评估今天正常变更的损失与重放来源。
+
+</details>
+
+[回到目录](#toc) · [AWS · RDS 读副本](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html) · [AWS · Aurora 复制](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html) · [AWS · Multi-AZ 集群](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html) · [AWS · RDS Proxy](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html) · [AWS · 连续备份副本](https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery-copying.html)
+
+<a id="flow6"></a>
+
+### 6 · 同一个人用公司身份和应用身份，为什么权限不同？
+
+关联题目　[员工登录多个 AWS 账户的完整路径](#case16)
+
+**英文线索**　workforce SSO · assume role · temporary credentials · explicit deny · resource policy
+
+```mermaid
+flowchart TD
+    U["员工身份"] -->|公司 AD| I["IAM Identity Center"]
+    I -->|Dev 权限集| D["Dev 角色会话"]
+    I -->|Prod 权限集| P["Prod 角色会话"]
+    A["应用用户"] -->|User Pool 令牌| C["Identity Pool"]
+    C --> R["应用临时角色会话"]
+    D --> E{"当前请求使用哪个身份"}
+    P --> E
+    R --> E
+    E -->|经端点时再检查端点策略| B["S3 桶和对象权限"]
+```
+
+**沿着一次读文件失败来排查。** 同一个开发者能在 Dev 读取测试图片，切换到 Prod 后读取同一份文件却返回 AccessDenied。
+
+1. **身份认证。** 公司 AD 证明员工是谁，Identity Center 根据组和账户分配列出可选择的角色。应用端的 User Pool 则签发应用令牌。二者都能登录，但目标系统不同。
+2. **领取会话。** 选择 Prod 时，当前请求使用 Prod 角色凭证。Dev 会话可能仍然有效，但其权限不会自动叠加。先用当前 CLI 配置执行 `aws sts get-caller-identity`，确认实际账户和角色。
+3. **承担角色和使用角色是两次判断。** 普通跨账户 AssumeRole 中，调用方需具备承担目标角色的权限，目标角色信任策略还要信任调用方。成功后再根据目标角色会话权限判断能否调用 S3。Identity Center 的人员访问由账户分配与受管角色完成，不必为每个人手写一套跨账户角色。
+4. **检查最终资源。** 若 Prod 角色直接读另一个账户的 Dev 桶，通常既要调用方允许 GetObject，又要 Dev 桶授予跨账户访问。检查对象 ARN、适用的 SCP、端点策略和显式拒绝。SSE-KMS 对象还要有对应的 KMS 解密授权。
+
+| 错误发生的位置 | 优先检查 | 常见误判 |
+|---|---|---|
+| 员工能登录门户，却看不到 Prod | 用户或组、账户与权限集分配 | 给桶加权限不会让门户显示新账户 |
+| 应用登录成功，浏览器没有 AWS 临时凭证 | 是否采用 Identity Pool；若用预签名 URL 则无需发凭证 | 把 JWT 当成 AWS access key |
+| ECS 容器能启动，读取 S3 被拒绝 | Task Role、桶与端点策略、加密密钥 | 为登录控制台的员工或拉镜像的 Execution Role 加权限 |
+| 请求超时，服务名还解析到公网地址 | 先确认是 Gateway Endpoint 还是 Interface Endpoint，再查实际路由 | Gateway Endpoint 场景出现公共服务 IP 可以是正常现象 |
+
+<details>
+<summary>推演题 · 切换到 Prod 角色后，想读 Dev 桶，一定要先退出 Prod 吗？</summary>
+
+不一定。可以切回有权限的 Dev 会话，也可以为 Prod 角色配置受控的跨账户读取。核心是当前请求使用的身份是否获得完整授权。
+
+</details>
+
+[回到目录](#toc) · [AWS · 跨账户授权](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.html) · [AWS · Identity Center 权限集](https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html)
 
 ## 综合复测 · 换一个条件再判断
 
